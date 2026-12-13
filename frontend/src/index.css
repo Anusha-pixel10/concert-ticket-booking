@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --line: #34343a;
+  --dash: rgba(255, 255, 255, 0.3);
+}
+
+@layer base {
+  html { background: #000; color-scheme: dark; font-size: 17px; scroll-behavior: smooth; }
+  body { @apply font-sans text-fg antialiased; }
+  h1, h2, h3 { @apply font-display; }
+  :focus-visible { outline: 3px solid #ff5468; outline-offset: 2px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .btn {
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold transition-colors disabled:cursor-not-allowed;
+
+  }
+  .btn-primary { 
+              @apply bg-crimson text-white hover:bg-crimson-dark disabled:bg-line disabled:text-muted;
+  }
+  .btn-secondary { @apply border border-white/40 bg-black/30 text-fg hover:border-white hover:bg-white hover:text-black disabled:border-line disabled:bg-transparent disabled:text-muted; }
+  .btn-danger { @apply bg-crimson text-white hover:bg-crimson-dark disabled:bg-line disabled:text-muted; }
+  .btn-quiet { @apply text-muted hover:text-fg; }
+
+  .field-label { @apply mb-1.5 block text-sm font-bold text-fg; }
+  .field {
+    @apply w-full rounded-md border border-line bg-raised px-3.5 py-2.5 text-sm text-fg placeholder:text-muted/70
+           focus:border-crimson-light focus:outline-none focus:ring-2 focus:ring-crimson/40;
+  }
+  .pill { @apply inline-flex items-center rounded px-2.5 py-0.5 text-xs font-bold capitalize; }
+  .panel { @apply rounded-lg border border-line bg-black/75 backdrop-blur-sm; }
+
+
+  .ticket {
+    --r: 10px;
+    --stub-w: 11rem;
+    --stub-h: 6.75rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: rgba(8, 8, 10, 0.82);
+    backdrop-filter: blur(6px);
+    -webkit-mask:
+      radial-gradient(circle var(--r) at 0 calc(100% - var(--stub-h)), #0000 96%, #000),
+      radial-gradient(circle var(--r) at 100% calc(100% - var(--stub-h)), #0000 96%, #000);
+    -webkit-mask-composite: source-in;
+    mask:
+      radial-gradient(circle var(--r) at 0 calc(100% - var(--stub-h)), #0000 96%, #000),
+      radial-gradient(circle var(--r) at 100% calc(100% - var(--stub-h)), #0000 96%, #000);
+    mask-composite: intersect;
+  }
+  .ticket-stub {
+    height: var(--stub-h);
+    border-top: 2px dashed var(--dash);
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 0 0 0.75rem 0.75rem;
+  }
+  @media (min-width: 640px) {
+    .ticket {
+      flex-direction: row;
+      -webkit-mask:
+        radial-gradient(circle var(--r) at calc(100% - var(--stub-w)) 0, #0000 96%, #000),
+        radial-gradient(circle var(--r) at calc(100% - var(--stub-w)) 100%, #0000 96%, #000);
+      -webkit-mask-composite: source-in;
+      mask:
+        radial-gradient(circle var(--r) at calc(100% - var(--stub-w)) 0, #0000 96%, #000),
+        radial-gradient(circle var(--r) at calc(100% - var(--stub-w)) 100%, #0000 96%, #000);
+      mask-composite: intersect;
+    }
+    .ticket-stub {
+      height: auto;
+      width: var(--stub-w);
+      flex-shrink: 0;
+      border-top: 0;
+      border-left: 2px dashed var(--dash);
+      border-radius: 0 0.75rem 0.75rem 0;
+    }
+  }
+}
